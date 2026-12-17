@@ -5638,3 +5638,12 @@ p, span, div {
 
 
 .app-route-loading{align-items:center;background:#f4f7fc;color:#163664;display:flex;flex-direction:column;gap:1rem;justify-content:center;min-height:100vh}.app-route-loading strong{font-size:.95rem}
+
+
+body.ac-demo-active { padding-top: 52px; }
+.ac-demo-login-card { margin:0 0 18px; padding:14px 16px; border:1px solid #d9c8ff; border-radius:14px; background:#f7f2ff; color:#24134a; }
+.ac-demo-login-card p { margin:6px 0 10px; font-size:.9rem; }
+.ac-demo-login-card__actions { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+.ac-demo-login-card__actions button { border:0; border-radius:8px; padding:8px 12px; color:#fff; background:#5330a2; font-weight:600; }
+.ac-demo-login-card__actions button:disabled { opacity:.65; }
+.ac-demo-login-card small { display:block; line-height:1.55; overflow-wrap:anywhere; }

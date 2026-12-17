@@ -35,6 +35,9 @@ import {
 } from 'chart.js';
 import { AuthContext } from './context/AuthContext';
 import apiClient from './services/api';
+import logonovo from './assets/logonovo.png';
+import './emotion-tracking/EmotionDetector.css';
+import './StereotypyMonitor.css';
 
 ChartJS.register(
     CategoryScale,
@@ -1038,43 +1041,41 @@ const StereotypyMonitor = () => {
     }
 
     return (
-        <Container fluid className="py-4">
-            <Row className="align-items-center mb-4">
-                <Col lg={8}>
-                    <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
-                        <Badge bg="primary" className="px-3 py-2">
-                            <Activity className="me-2" />
-                            StereotypyMonitor
-                        </Badge>
-                        {resolvedPatientId ? (
-                            <Badge bg="light" text="dark" className="px-3 py-2">
-                                Paciente #{resolvedPatientId}
-                            </Badge>
-                        ) : null}
-                        {patient?.name ? (
-                            <Badge bg="light" text="dark" className="px-3 py-2">
-                                {patient.name}
-                            </Badge>
-                        ) : null}
+        <div className="ac-emotion-shell ac-stereotypy-shell">
+            <header className="ac-emotion-tool-header">
+                <Container fluid className="ac-emotion-container ac-emotion-tool-header__inner">
+                    <div className="ac-emotion-tool-header__brand">
+                        <img src={logonovo} alt="AutisConnect" className="ac-emotion-tool-header__logo" />
+                        <span className="ac-emotion-tool-header__divider" aria-hidden="true" />
+                        <div className="ac-emotion-tool-header__copy">
+                            <span>AutisConnect</span>
+                            <strong>Monitoramento de Estereotipias</strong>
+                        </div>
                     </div>
-                    <h1 className="h3 mb-1">Monitor de estereotipias</h1>
-                    <p className="text-muted mb-0">
-                        Ferramenta complementar para observar padrões motores repetitivos por vídeo.
-                        Os achados não substituem avaliação clínica.
-                    </p>
-                </Col>
-                <Col lg={4} className="d-flex justify-content-lg-end gap-2 mt-3 mt-lg-0">
-                    <Button variant="outline-secondary" onClick={loadData}>
-                        Atualizar histórico
-                    </Button>
-                    <Button variant="outline-primary" onClick={handleBack}>
-                        <ArrowLeft className="me-2" />
-                        Voltar ao paciente
-                    </Button>
-                </Col>
-            </Row>
-
-            {error ? <Alert variant="danger">{error}</Alert> : null}
+                    <div className="ac-emotion-tool-header__actions">
+                        <span className={`ac-emotion-mini-pill ${isDetecting ? 'is-success' : ''}`}>
+                            <Activity size={14} />
+                            {isDetecting ? 'Monitoramento ativo' : 'Pronto para iniciar'}
+                        </span>
+                        <Button variant="outline-light" onClick={handleBack}>
+                            <ArrowLeft className="me-2" /> Voltar ao paciente
+                        </Button>
+                    </div>
+                </Container>
+            </header>
+            <main className="ac-emotion-main">
+                <Container fluid className="ac-emotion-container ac-stereotypy-container">
+                    <section className="ac-emotion-page-header">
+                        <div>
+                            <span className="ac-emotion-page-header__eyebrow">Central de monitoramento</span>
+                            <h1>Monitoramento de Estereotipias</h1>
+                            <p>Observe padrões motores repetitivos em tempo real e revise o histórico de sessões do paciente.</p>
+                        </div>
+                        <div className="ac-emotion-page-header__note">
+                            <strong>{patient?.name || 'Paciente selecionado'}</strong>
+                            <span>{resolvedPatientId ? `Paciente #${resolvedPatientId} · ` : ''}Ferramenta de apoio observacional; os achados não substituem avaliação clínica.</span>
+                        </div>
+                    </section>{error ? <Alert variant="danger">{error}</Alert> : null}
             {syncWarning ? <Alert variant="warning">{syncWarning}</Alert> : null}
             {!resolvedPatientId ? (
                 <Alert variant="info">
@@ -1084,7 +1085,7 @@ const StereotypyMonitor = () => {
 
             <Row className="g-4">
                 <Col xl={5}>
-                    <Card className="shadow-sm h-100">
+                    <Card className="ac-emotion-card shadow-sm h-100">
                         <Card.Header className="d-flex justify-content-between align-items-center flex-wrap gap-2">
                             <div>
                                 <strong>Leitura em tempo real</strong>
@@ -1107,8 +1108,7 @@ const StereotypyMonitor = () => {
                             </div>
                         </Card.Header>
                         <Card.Body>
-                            <div
-                                style={{
+                            <div className="ac-stereotypy-live-frame" style={{
                                     position: 'relative',
                                     width: '100%',
                                     minHeight: `${CAMERA_PREVIEW_MIN_HEIGHT}px`,
@@ -1117,8 +1117,7 @@ const StereotypyMonitor = () => {
                                     background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)'
                                 }}
                             >
-                                <video
-                                    ref={videoRef}
+                                <video className="ac-stereotypy-video" ref={videoRef}
                                     autoPlay
                                     muted
                                     playsInline
@@ -1142,7 +1141,7 @@ const StereotypyMonitor = () => {
                                 />
                                 {!isDetecting ? (
                                     <div
-                                        className="d-flex flex-column align-items-center justify-content-center text-white"
+                                        className="ac-stereotypy-camera-placeholder d-flex flex-column align-items-center justify-content-center text-white"
                                         style={{
                                             position: 'absolute',
                                             inset: 0,
@@ -1160,7 +1159,7 @@ const StereotypyMonitor = () => {
 
                             <Row className="g-3 mt-3">
                                 <Col md={6}>
-                                    <Card className="border-0 bg-light h-100">
+                                    <Card className="ac-stereotypy-metric-card border-0 bg-light h-100">
                                         <Card.Body>
                                             <div className="text-muted small mb-2">Leitura atual</div>
                                             <div className="d-flex align-items-center justify-content-between gap-2">
@@ -1176,7 +1175,7 @@ const StereotypyMonitor = () => {
                                     </Card>
                                 </Col>
                                 <Col md={6}>
-                                    <Card className="border-0 bg-light h-100">
+                                    <Card className="ac-stereotypy-metric-card border-0 bg-light h-100">
                                         <Card.Body>
                                             <div className="text-muted small mb-2">Regiões observadas</div>
                                             <div className="small d-flex flex-column gap-2">
@@ -1208,7 +1207,7 @@ const StereotypyMonitor = () => {
                 <Col xl={7}>
                     <Row className="g-3">
                         <Col sm={6}>
-                            <Card className="shadow-sm h-100">
+                            <Card className="ac-emotion-card shadow-sm h-100">
                                 <Card.Body>
                                     <div className="text-muted small mb-2">Ocorrências filtradas</div>
                                     <h2 className="h4 mb-0">{filteredHistory.length}</h2>
@@ -1216,7 +1215,7 @@ const StereotypyMonitor = () => {
                             </Card>
                         </Col>
                         <Col sm={6}>
-                            <Card className="shadow-sm h-100">
+                            <Card className="ac-emotion-card shadow-sm h-100">
                                 <Card.Body>
                                     <div className="text-muted small mb-2">Duração acumulada</div>
                                     <h2 className="h4 mb-0">{formatDuration(totalDuration)}</h2>
@@ -1224,7 +1223,7 @@ const StereotypyMonitor = () => {
                             </Card>
                         </Col>
                         <Col sm={6}>
-                            <Card className="shadow-sm h-100">
+                            <Card className="ac-emotion-card shadow-sm h-100">
                                 <Card.Body>
                                     <div className="text-muted small mb-2">Padrão dominante</div>
                                     <h2 className="h5 mb-0">{dominantType}</h2>
@@ -1232,7 +1231,7 @@ const StereotypyMonitor = () => {
                             </Card>
                         </Col>
                         <Col sm={6}>
-                            <Card className="shadow-sm h-100">
+                            <Card className="ac-emotion-card shadow-sm h-100">
                                 <Card.Body>
                                     <div className="text-muted small mb-2">Confiança média</div>
                                     <h2 className="h4 mb-0">{formatConfidence(averageConfidence)}</h2>
@@ -1240,7 +1239,7 @@ const StereotypyMonitor = () => {
                             </Card>
                         </Col>
                         <Col xs={12}>
-                            <Card className="shadow-sm h-100">
+                            <Card className="ac-emotion-card shadow-sm h-100">
                                 <Card.Header className="d-flex justify-content-between align-items-center flex-wrap gap-2">
                                     <strong>Filtros do histórico</strong>
                                     <div className="text-muted small">Aplique recortes para revisar sessões anteriores.</div>
@@ -1281,14 +1280,14 @@ const StereotypyMonitor = () => {
 
             <Row className="g-4 mt-1">
                 <Col xl={6}>
-                    <Card className="shadow-sm h-100">
+                    <Card className="ac-emotion-card shadow-sm h-100">
                         <Card.Body>
                             <Line data={lineChartData} options={lineChartOptions} />
                         </Card.Body>
                     </Card>
                 </Col>
                 <Col xl={6}>
-                    <Card className="shadow-sm h-100">
+                    <Card className="ac-emotion-card shadow-sm h-100">
                         <Card.Body>
                             <Bar data={barChartData} options={barChartOptions} />
                         </Card.Body>
@@ -1298,7 +1297,7 @@ const StereotypyMonitor = () => {
 
             <Row className="g-4 mt-1">
                 <Col xl={8}>
-                    <Card className="shadow-sm">
+                    <Card className="ac-emotion-card shadow-sm">
                         <Card.Header className="d-flex justify-content-between align-items-center flex-wrap gap-2">
                             <strong>Histórico de detecções</strong>
                             <span className="text-muted small">
@@ -1350,7 +1349,7 @@ const StereotypyMonitor = () => {
                     </Card>
                 </Col>
                 <Col xl={4}>
-                    <Card className="shadow-sm h-100">
+                    <Card className="ac-emotion-card shadow-sm h-100">
                         <Card.Header className="d-flex align-items-center gap-2">
                             <Stars />
                             <strong>Leituras rápidas</strong>
@@ -1374,6 +1373,8 @@ const StereotypyMonitor = () => {
                 </Col>
             </Row>
         </Container>
+            </main>
+        </div>
     );
 };
 

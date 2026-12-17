@@ -1,0 +1,85 @@
+.ac-stereotypy-shell .ac-stereotypy-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+.ac-stereotypy-shell .ac-stereotypy-page-header {
+    padding: 1.5rem 1.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.05);
+}
+
+.ac-stereotypy-shell .ac-stereotypy-page-header h1 {
+    color: #0f172a;
+    font-weight: 800;
+}
+
+.ac-stereotypy-shell .ac-stereotypy-live-frame {
+    min-height: 420px !important;
+    aspect-ratio: 16 / 9;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: radial-gradient(circle at top, rgba(6, 182, 212, 0.12), transparent 30%), linear-gradient(180deg, #020817 0%, #0f172a 100%) !important;
+}
+
+.ac-stereotypy-shell .ac-stereotypy-video {
+    position: absolute;
+    inset: 0;
+    min-height: 0 !important;
+    object-fit: cover;
+}
+
+.ac-stereotypy-shell canvas[aria-label="Overlay do monitor de estereotipias"] {
+    pointer-events: none;
+}
+
+.ac-stereotypy-shell .ac-stereotypy-camera-placeholder {
+    z-index: 2;
+    backdrop-filter: blur(2px);
+}
+
+.ac-stereotypy-shell .ac-stereotypy-metric-card {
+    border-radius: 16px;
+    background: #f8fbff !important;
+}
+
+.ac-stereotypy-shell .ac-stereotypy-metric-card .card-body {
+    padding: 1.1rem;
+}
+
+.ac-stereotypy-shell .table {
+    --bs-table-hover-bg: #f1f7ff;
+    color: #1e293b;
+}
+
+.ac-stereotypy-shell .table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    color: #64748b;
+    background: #f8fbff;
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+    .ac-stereotypy-shell .ac-stereotypy-container {
+        padding: 1.25rem 14px 2rem;
+    }
+
+    .ac-stereotypy-shell .ac-stereotypy-page-header {
+        padding: 1.15rem;
+        margin-inline: 0;
+    }
+
+    .ac-stereotypy-shell .ac-stereotypy-live-frame {
+        min-height: 300px !important;
+    }
+}
+@media (max-width: 991px) {
+    .ac-stereotypy-shell .ac-stereotypy-page-header {
+        flex-wrap: wrap;
+    }
+}

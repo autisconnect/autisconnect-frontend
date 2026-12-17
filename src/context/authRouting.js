@@ -1,4 +1,5 @@
 import apiClient from '../services/api';
+import { isDemoMode } from '../demo/config';
 
 const toAppUser = (apiUser) => ({
   id: apiUser.userId,
@@ -9,7 +10,8 @@ const toAppUser = (apiUser) => ({
   executive_access: Boolean(apiUser.executive_access),
   hospital_id: apiUser.hospital_id || null,
   hospital_role: apiUser.hospital_role || null,
-  hospital_roles: Array.isArray(apiUser.hospital_roles) ? apiUser.hospital_roles : (apiUser.hospital_role ? [apiUser.hospital_role] : [])
+  hospital_roles: Array.isArray(apiUser.hospital_roles) ? apiUser.hospital_roles : (apiUser.hospital_role ? [apiUser.hospital_role] : []),
+  is_demo: Boolean(apiUser.is_demo)
 });
 
 export const shouldUseHospitalDashboard = (user) => {
@@ -22,6 +24,8 @@ export const shouldUseHospitalDashboard = (user) => {
 
 export const resolveAuthenticatedUser = async (apiUser) => {
   const appUser = toAppUser(apiUser);
+
+  if (isDemoMode && appUser.is_demo) return appUser;
 
   if (appUser.hospital_id) return appUser;
 

@@ -30,6 +30,8 @@ import servico1 from './assets/servico01.png';
 import servico2 from './assets/servico02.png';
 import img01 from './assets/img01.png';
 import img02 from './assets/img02.png';
+import incubacaoCertificado from './assets/incubação.jpeg';
+import travessiaCertificado from './assets/travessia.png';
 import game1Image from './assets/game1.png';
 import game2Image from './assets/game2.jpg';
 import game3Image from './assets/game3.png';
@@ -624,6 +626,7 @@ const Home = () => {
                                 <a href="#clinicas" className="autis-home-nav__link">Para Clínicas</a>
                                 <a href="#profissionais" className="autis-home-nav__link">Para Profissionais</a>
                                 <a href="#familias" className="autis-home-nav__link">Para Famílias</a>
+                                <a href="#para-escolas" className="autis-home-nav__link">Para Escolas</a>
                                 <a href="#servicos-rede-tea" className="autis-home-nav__link">Rede TEA</a>
                                 <Button
                                     as="a"
@@ -1101,6 +1104,42 @@ const Home = () => {
                     </Container>
                 </section>
 
+                <section className="ecosystem-section ecosystem-school" id="para-escolas">
+                    <Container>
+                        <Row className="align-items-center g-5">
+                            <Col lg={5}>
+                                <span className="landing-section__label">AutisConnect School</span>
+                                <h2>Mais conexão entre escola, família e cuidado.</h2>
+                                <p>Uma demonstração do AutisConnect School: acompanhe alunos, turmas, equipe e informações importantes da jornada escolar em um só lugar.</p>
+                                <div className="ecosystem-feature-list">
+                                    {['Alunos e turmas', 'Equipe escolar', 'Acompanhamento e registros', 'Informações organizadas para apoiar a inclusão'].map((item) => (
+                                        <span key={item}><CheckCircle size={16} /> {item}</span>
+                                    ))}
+                                </div>
+                                <Button as="a" href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="ecosystem-btn ecosystem-btn--primary mt-4" onClick={() => trackEvent(TRACKING_EVENTS.demoClick, { location: 'school_section' })}>
+                                    Agendar demonstração <ArrowRight size={17} />
+                                </Button>
+                            </Col>
+                            <Col lg={7}>
+                                <div className="ecosystem-desktop-mockup ecosystem-school__preview">
+                                    <div className="ecosystem-desktop-mockup__bar"><span /><span /><span /></div>
+                                    <div className="ecosystem-desktop-mockup__body">
+                                        <aside>{['Visão geral', 'Alunos', 'Turmas', 'Equipe'].map((item) => <i key={item}>{item}</i>)}</aside>
+                                        <main>
+                                            <div className="ecosystem-mockup-header"><strong>AutisConnect School</strong><small>Visão geral da escola</small></div>
+                                            <div className="ecosystem-mockup-cards">
+                                                <MiniDashboard title="Alunos" eyebrow="Acompanhamento" lines={[74, 54, 82]} variant="white" />
+                                                <MiniDashboard title="Turmas" eyebrow="Organização" lines={[58, 72, 66]} variant="cyan" />
+                                                <MiniDashboard title="Equipe" eyebrow="Colaboração" lines={[44, 68, 78]} variant="blue" />
+                                            </div>
+                                            <div className="ecosystem-mockup-table">{['Rotina escolar', 'Registros de acompanhamento', 'Comunicação com a família'].map((item) => <span key={item}>{item}<DataLine width={70} /></span>)}</div>
+                                        </main>
+                                    </div>
+                                </div>
+                            </Col>
+                        </Row>
+                    </Container>
+                </section>
                 <section className="ecosystem-section ecosystem-service-search" id="servicos-rede-tea">
                     <Container>
                         <div className="landing-section__heading">
@@ -1388,6 +1427,38 @@ const Home = () => {
                     </Container>
                 </section>
 
+                <section className="ecosystem-section ecosystem-achievements" id="conquistas-2026">
+                    <Container>
+                        <div className="landing-section__heading text-center mx-auto">
+                            <span className="landing-section__label">Nossa trajetória</span>
+                            <h2>Conquistas de 2026</h2>
+                            <p>Um ano de aprendizado, desenvolvimento e reconhecimento para o Autisconnect.</p>
+                        </div>
+                        <Row className="g-4">
+                            <Col md={6}>
+                                <Card className="landing-card ecosystem-achievement-card h-100"><Card.Body>
+                                    <span className="ecosystem-achievement-card__icon"><Award size={26} /></span>
+                                    <img className="ecosystem-achievement-card__certificate" src={incubacaoCertificado} alt="Certificado do Programa de Incubação 2026.1" loading="lazy" />
+                                    <span className="ecosystem-achievement-card__eyebrow">Porto Digital · Governo de Pernambuco</span>
+                                    <h3>Programa de Incubação 2026.1</h3>
+                                    <p>Programa de incubação concluído entre abril e agosto de 2026.</p>
+                                    <strong>40 horas de formação</strong>
+                                </Card.Body></Card>
+                            </Col>
+                            <Col md={6}>
+                                <Card className="landing-card ecosystem-achievement-card h-100"><Card.Body>
+                                    <span className="ecosystem-achievement-card__icon"><Award size={26} /></span>
+                                    
+                                    <img className="ecosystem-achievement-card__certificate" src={travessiaCertificado} alt="Certificado Travessia da Saúde 2026, Gate 1" loading="lazy" />
+                                    <span className="ecosystem-achievement-card__eyebrow">Porto Digital · Governo de Pernambuco</span>
+                                    <h3>Travessia da Saúde 2026 · Gate 1</h3>
+                                    <p>Etapa concluída entre agosto e novembro de 2026, com foco em inovação em saúde.</p>
+                                    <strong>26 horas de formação</strong>
+                                </Card.Body></Card>
+                            </Col>
+                        </Row>
+                    </Container>
+                </section>
                 <section className="landing-final-cta ecosystem-final-cta ecosystem-final-cta--premium">
                     <Container>
                         <img src={logonovo} alt="AutisConnect" className="ecosystem-final-cta__logo" />

@@ -6,6 +6,8 @@ import { BrowserRouter as Router } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { InstitutionProvider } from './context/InstitutionContext';
 import App from './App';
+import { isDemoMode } from './demo/config';
+import { installDemoNetworkGuard } from './demo/networkGuard';
 
 // Estilos globais
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -18,6 +20,11 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 // Cria o cliente do React Query (cache das queries)
 const queryClient = new QueryClient();
 const TrpcProvider = trpc.Provider;
+
+if (isDemoMode) {
+  document.body.classList.add('ac-demo-active');
+  installDemoNetworkGuard();
+}
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 

@@ -6,6 +6,7 @@
   "scripts": {
     "start": "vite",
     "dev": "vite",
+    "dev:demo": "vite --mode demo",
     "build": "vite build",
     "build:render": "npm install --no-optional && vite build",
     "lint": "eslint .",

@@ -5,6 +5,8 @@ import AuthRoute from './AuthRoute';
 import HospitalAccessGuard from './components/hospital/HospitalAccessGuard';
 import { Alert, Button } from 'react-bootstrap';
 import './App.css';
+import DemoModeBanner from './demo/DemoModeBanner';
+import { isDemoMode } from './demo/config';
 
 const Home = lazy(() => import('./Home')); const Login = lazy(() => import('./Login')); const Signup = lazy(() => import('./Signup'));
 const ForgotPassword = lazy(() => import('./ForgotPassword')); const ResetPassword = lazy(() => import('./ResetPassword'));
@@ -81,6 +83,7 @@ function App() {
   return (
     <ErrorBoundary>
       <Suspense fallback={<RouteLoading />}>
+      {isDemoMode ? <DemoModeBanner /> : null}
       <Routes>
         {/* Rota Home Pública */}
         <Route index element={<Home />} />

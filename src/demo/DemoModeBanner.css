@@ -1,0 +1,7 @@
+.ac-demo-banner { position:fixed; z-index:2000; inset:0 0 auto; min-height:48px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:8px 20px; color:#fff; background:#402080; box-shadow:0 2px 12px rgba(12,19,44,.2); font-size:13px; }
+.ac-demo-banner strong { letter-spacing:.025em; white-space:nowrap; }
+.ac-demo-banner__links { display:flex; align-items:center; justify-content:flex-end; gap:14px; }
+.ac-demo-banner a,.ac-demo-banner button { color:#fff; text-decoration:none; background:transparent; border:0; font:inherit; white-space:nowrap; }
+.ac-demo-banner a:hover,.ac-demo-banner button:hover { text-decoration:underline; color:#f0e9ff; }
+.ac-demo-banner__login { margin-left:auto; }
+@media(max-width:900px) { .ac-demo-banner { align-items:flex-start; flex-direction:column; gap:6px; padding:8px 12px; } .ac-demo-banner__links { width:100%; justify-content:flex-start; gap:12px; overflow-x:auto; } .ac-demo-banner strong { font-size:11px; } }

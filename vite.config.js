@@ -25,7 +25,7 @@ export default defineConfig(({ mode }) => ({
     fs: {
       allow: ['.'],  // Mantido: Permite servir de diretórios parent
     },
-    proxy: {
+    proxy: mode === 'demo' ? {} : {
       '/api': {
         target: mode === 'development' ? 'http://localhost:5000' : 'https://autisconnect.onrender.com',
         changeOrigin: true,

@@ -7,6 +7,7 @@ import { AuthContext } from './context/AuthContext.jsx';
 import apiClient from './services/api.js';
 import './App.css';
 import './Login.css';
+import { DEMO_ACCOUNTS, authenticateDemoCredentials, isDemoMode } from './demo/config';
 
 function Login() {
     const [email, setEmail] = useState('');
@@ -16,13 +17,31 @@ function Login() {
     const [showPassword, setShowPassword] = useState(false);
     const { login } = useContext(AuthContext);
 
+    const handleDemoAccount = async (account) => {
+        setLoading(true);
+        setError('');
+        try {
+            const result = authenticateDemoCredentials(account.email, account.password);
+            await login(result.token, result.user);
+        } catch (err) {
+            setError(err.message || 'Não foi possível entrar na demonstração.');
+        } finally {
+            setLoading(false);
+        }
+    };
+
     const handleLogin = async (event) => {
         event.preventDefault();
         setLoading(true);
         setError('');
 
         try {
-            console.log(`Tentando login para usuario: ${email}`);
+            if (isDemoMode) {
+                const demo = authenticateDemoCredentials(email, password);
+                await login(demo.token, demo.user);
+                return;
+            }
+            console.log('Tentando login para usuario: ' + email);
             const response = await apiClient.post('/auth/login', { email, password });
             console.log('Resposta do servidor:', response.data);
             const { token, user } = response.data;
@@ -34,7 +53,7 @@ function Login() {
             await login(token, user);
         } catch (err) {
             console.error('Erro ao fazer login:', err);
-            const errorMessage = err.response?.data?.error || 'Erro de conexao. Verifique sua rede e a URL da API.';
+            const errorMessage = err.response?.data?.error || (isDemoMode ? err.message : '') || 'Erro de conexao. Verifique sua rede e a URL da API.';
             setError(errorMessage);
         } finally {
             setLoading(false);
@@ -64,6 +83,22 @@ function Login() {
                 <Alert variant="danger" className="ac-login-alert" role="alert" aria-live="polite">
                     {error}
                 </Alert>
+            ) : null}
+
+            {isDemoMode ? (
+                <div className="ac-demo-login-card" role="group" aria-label="Contas fictícias de demonstração">
+                    <strong>Acesso local para apresentação</strong>
+                    <p>Escolha uma conta fictícia. Nenhum dado será enviado a um servidor.</p>
+                    <div className="ac-demo-login-card__actions">
+                        {DEMO_ACCOUNTS.map((account) => (
+                            <button key={account.email} type="button" disabled={loading} onClick={() => handleDemoAccount(account)}>
+                                Entrar como {account.label.toLowerCase()}
+                            </button>
+                        ))}
+                    </div>
+                    <small>Profissional: {DEMO_ACCOUNTS[0].email} / {DEMO_ACCOUNTS[0].password}<br />
+                    Responsável: {DEMO_ACCOUNTS[1].email} / {DEMO_ACCOUNTS[1].password}</small>
+                </div>
             ) : null}
 
             <Form className="ac-login-form" onSubmit={handleLogin}>
