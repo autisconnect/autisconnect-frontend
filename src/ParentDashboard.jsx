@@ -419,8 +419,7 @@ function ParentDashboard() {
         setError('Paciente invalido selecionado.');
         return;
       }
-
-      window.open(`/patient-details-parent/${patientId}`, '_blank', 'noopener,noreferrer');
+        navigate(`/patient-details-parent/${patientId}`);
     } catch (err) {
       console.error('Erro ao abrir dashboard do paciente:', err);
       setError('Erro ao abrir detalhes do paciente.');
